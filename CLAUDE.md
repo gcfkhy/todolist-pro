@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-TodoList Pro 是一个 Microsoft To Do 风格的 VS Code 侧边栏待办插件（Webview 视图）。纯 JavaScript，无构建/打包/转译步骤，未配置 lint。
+TodoList Max 是一个 Microsoft To Do 风格的 VS Code 侧边栏待办插件（Webview 视图）。纯 JavaScript，无构建/打包/转译步骤，未配置 lint。
 
 ## 常用命令
 

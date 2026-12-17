@@ -38,6 +38,7 @@ body {
   border-bottom: 1px solid var(--vscode-sideBarSectionHeader-border);
 }
 #todoInput {
+  min-width: 0;
   flex: 1; padding: 7px 11px; font-size: 13px; outline: none; border-radius: 6px;
   background: var(--vscode-input-background); color: var(--vscode-input-foreground);
   border: 1px solid var(--vscode-input-border, transparent); font-family: var(--vscode-font-family);
@@ -58,13 +59,14 @@ body {
 
 .todo-item {
   position: relative;
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 12px; min-height: 40px;
   border-bottom: 1px solid var(--vscode-sideBarSectionHeader-border);
-  cursor: default;
+}
+.todo-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; min-height: 40px; cursor: pointer;
   transition: background 0.15s ease;
 }
-.todo-item:hover { background: var(--vscode-list-hoverBackground); }
+.todo-header:hover { background: var(--vscode-list-hoverBackground); }
 
 /* important: left accent bar */
 .todo-item.important::before {
@@ -92,16 +94,42 @@ body {
 
 /* text */
 .todo-text {
-  flex: 1; font-size: 13px; line-height: 1.5; word-break: break-word; padding: 2px 0;
-  color: var(--vscode-foreground); cursor: text; user-select: none;
+  flex: 1; min-width: 0; font: inherit; font-size: 13px; line-height: 1.5;
+  overflow-wrap: anywhere; padding: 2px 0; text-align: left; border: none; background: none;
+  color: var(--vscode-foreground); cursor: pointer; user-select: none;
 }
+.todo-text::after { content: '▸'; margin-left: 6px; font-size: 11px; color: var(--vscode-descriptionForeground); }
+.todo-text[aria-expanded="true"]::after { content: '▾'; }
 .todo-item.completed .todo-text { text-decoration: line-through; opacity: 0.55; }
 
 .edit-input {
+  min-width: 0;
   flex: 1; font-size: 13px; padding: 3px 8px; border-radius: 5px; outline: none;
   background: var(--vscode-input-background); color: var(--vscode-input-foreground);
   border: 1px solid var(--vscode-focusBorder); font-family: var(--vscode-font-family);
 }
+
+.todo-details { padding: 0 12px 12px 41px; }
+.source-link {
+  display: block; margin-bottom: 6px; border: none; background: none; cursor: pointer;
+  color: var(--vscode-textLink-foreground); font: 12px var(--vscode-editor-font-family, monospace);
+  overflow-wrap: anywhere; text-align: left; text-decoration: underline; text-underline-offset: 2px;
+}
+.source-link:hover { color: var(--vscode-textLink-activeForeground); }
+.todo-content {
+  display: block; width: 100%; min-height: 54px; max-height: 45vh; overflow: auto;
+  white-space: pre-wrap; overflow-wrap: anywhere; cursor: text;
+  padding: 7px 9px; resize: vertical; border-radius: 5px; font: inherit; line-height: 1.5;
+  background: var(--vscode-input-background); color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, transparent); outline: none;
+}
+.todo-content:empty::before {
+  content: attr(data-placeholder); color: var(--vscode-input-placeholderForeground); pointer-events: none;
+}
+.todo-content img {
+  max-width: 100%; height: auto; vertical-align: middle; margin: 3px 0; border-radius: 4px;
+}
+.todo-content:focus { border-color: var(--vscode-focusBorder); }
 
 /* actions — unified star & delete (VS Code toolbar style) */
 .todo-actions { display: flex; gap: 2px; opacity: 0; transition: opacity 0.15s; }

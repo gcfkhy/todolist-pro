@@ -11,8 +11,8 @@ test('normalize 补齐缺省字段并丢弃非法项', () => {
     42
   ]);
   assert.strictEqual(out.length, 2);
-  assert.deepStrictEqual(out[0], { id: 1, text: 'a', completed: false, important: false, createdAt: '' });
-  assert.deepStrictEqual(out[1], { id: 2, text: 'b', completed: true, important: true, createdAt: '2026' });
+  assert.deepStrictEqual(out[0], { id: 1, text: 'a', content: '', completed: false, important: false, createdAt: '' });
+  assert.deepStrictEqual(out[1], { id: 2, text: 'b', content: '', completed: true, important: true, createdAt: '2026' });
 });
 
 test('normalize 对非数组返回空数组', () => {

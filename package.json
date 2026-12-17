@@ -1,33 +1,39 @@
 {
-  "name": "todolist-pro",
-  "displayName": "TodoList Pro - 分组待办清单",
-  "description": "Microsoft To Do 风格的侧边栏待办：未完成/已完成分组、双击编辑、标星置顶、拖拽排序，按项目存储。",
-  "version": "0.1.0",
-  "publisher": "TodoListPro",
+  "name": "todolist-max",
+  "displayName": "TodoList Max - 分组待办清单",
+  "description": "支持多行正文、粘贴图片、编辑器选区创建待办和源码跳转的侧边栏清单，按项目存储，支持分组、标星和拖拽排序。",
+  "version": "0.3.1",
+  "publisher": "codetin",
   "license": "MIT",
   "engines": { "vscode": "^1.60.0" },
   "categories": ["Other"],
   "keywords": ["todo", "todolist", "task", "待办", "任务管理"],
   "icon": "icon/todolist-logo.png",
-  "repository": { "type": "git", "url": "https://github.com/gcfkhy/todolist-pro.git" },
-  "bugs": { "url": "https://github.com/gcfkhy/todolist-pro/issues" },
-  "homepage": "https://github.com/gcfkhy/todolist-pro#readme",
-  "activationEvents": ["onView:todolistView"],
+  "repository": { "type": "git", "url": "https://github.com/codetin/todolist-pro.git" },
+  "bugs": { "url": "https://github.com/codetin/todolist-pro/issues" },
+  "homepage": "https://github.com/codetin/todolist-pro#readme",
+  "activationEvents": ["onView:todolistMaxView", "onCommand:todolistMax.addFromSelection"],
   "main": "./extension.js",
   "contributes": {
     "viewsContainers": {
       "activitybar": [
-        { "id": "todolist-sidebar", "title": "我的待办", "icon": "$(checklist)" }
+        { "id": "todolist-max-sidebar", "title": "TodoList Max", "icon": "$(checklist)" }
       ]
     },
     "views": {
-      "todolist-sidebar": [
-        { "type": "webview", "id": "todolistView", "name": "我的待办" }
+      "todolist-max-sidebar": [
+        { "type": "webview", "id": "todolistMaxView", "name": "我的待办" }
       ]
     },
     "commands": [
-      { "command": "todolist.refresh", "title": "刷新待办事项", "icon": "$(refresh)" }
-    ]
+      { "command": "todolistMax.refresh", "title": "刷新待办事项", "icon": "$(refresh)" },
+      { "command": "todolistMax.addFromSelection", "title": "Add To Todo" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "todolistMax.addFromSelection", "group": "navigation@100" }
+      ]
+    }
   },
   "scripts": {
     "test": "node --test"
